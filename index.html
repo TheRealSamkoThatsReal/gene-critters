@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0e1326" />
+  <meta name="description" content="Generate procedural creatures and breed them with real Mendelian genetics and Punnett squares." />
+  <title>Gene Critters</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="icons/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="icons/icon-192.png" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo" aria-hidden="true">🧬</span>
+      <div>
+        <h1>Gene Critters</h1>
+        <p class="tagline">Procedural creatures · Punnett-square breeding</p>
+      </div>
+    </div>
+    <div class="actions">
+      <button id="hatchBtn" class="btn primary">🥚 Hatch wild critter</button>
+      <button id="resetBtn" class="btn ghost" title="Delete everything">Reset</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="panel" id="breedPanel" hidden>
+      <div class="breed-head">
+        <h2>Breeding Lab</h2>
+        <button id="closeBreed" class="btn ghost small">Clear</button>
+      </div>
+      <div class="parents">
+        <div class="parent-slot" id="slotA"><span class="placeholder">Pick parent A</span></div>
+        <div class="cross">✕</div>
+        <div class="parent-slot" id="slotB"><span class="placeholder">Pick parent B</span></div>
+      </div>
+      <div id="punnetts" class="punnetts"></div>
+      <div class="breed-foot">
+        <button id="breedBtn" class="btn primary" disabled>💞 Breed</button>
+        <p class="hint">Each gene is inherited via a Punnett square — one allele from each parent, chosen at random.</p>
+      </div>
+      <div id="offspringReveal" class="offspring-reveal" hidden></div>
+    </section>
+
+    <section class="collection">
+      <div class="collection-head">
+        <h2>Your Collection <span id="count" class="count">0</span></h2>
+        <p class="hint" id="selectHint">Tap a critter to send it to the Breeding Lab.</p>
+      </div>
+      <div id="grid" class="grid"></div>
+      <div id="empty" class="empty">
+        <p>No critters yet.</p>
+        <p>Hit <strong>🥚 Hatch wild critter</strong> to generate your first procedurally-grown creature.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Built with Mendelian genetics. Stats come from genotypes; offspring come from Punnett squares.</span>
+  </footer>
+
+  <div id="toast" class="toast" hidden></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
